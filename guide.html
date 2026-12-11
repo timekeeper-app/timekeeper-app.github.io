@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F4F4F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<title>Setup guide | Timekeeper</title>
+<meta name="description" content="How to switch Timekeeper on, add a limit, use Focus and strict mode, back up, and switch it off.">
+<link rel="icon" href="assets/timekeeper.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/timekeeper.svg" width="32" height="32" alt=""><span>Timekeeper</span></a>
+    <nav aria-label="Site">
+      <a href="./#rules">The rules</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="guide.html" aria-current="page">Setup guide</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="doc">
+<div class="wrap">
+<h1>Setup guide</h1>
+<p>How to switch Timekeeper on, add your first limit, and switch it off again. Written for version 0.9, on Android 12 or later.</p>
+
+<div class="card note"><p>Timekeeper is in testing and is not on Google Play yet. When the test opens, the sign-up link will be on the <a href="./#get">home page</a>.</p></div>
+
+<h2>1. Switch on blocking</h2>
+<p>Open Timekeeper, then Settings, then Setup and permissions. Each row opens the Android setting it needs.</p>
+<ul>
+<li><strong>Accessibility service.</strong> This lets Timekeeper see which app is in front and show the pause screen. Timekeeper asks you to agree before it sends you to Android's settings. Without it, limits are saved and not enforced.</li>
+<li><strong>Usage access.</strong> This fills the Dashboard and lets Timekeeper count time it could not watch directly.</li>
+<li><strong>Notifications.</strong> Optional. They show the time remaining while a limited app is open.</li>
+<li><strong>Battery.</strong> Some phones put background apps to sleep. Setup names the setting to change on your phone.</li>
+</ul>
+<p>When everything is working, the App limits screen shows a green dot and “Blocking on”. An amber dot and “Blocking off” means Timekeeper is not running.</p>
+
+<h2>2. Add a limit</h2>
+<p>On App limits, tap the plus and choose an app. The editor shows three settings; use one or several.</p>
+<ul>
+<li><strong>Daily allowance.</strong> Minutes of use per day. A new limit starts at 30 minutes. Choose “Full day” if you only want one of the opening settings below.</li>
+<li><strong>Opening limits.</strong> How many times the app may be opened per day, per hour, or both.</li>
+<li><strong>Opening pause.</strong> A wait of up to 60 seconds before the app opens. From 8 seconds upward you can add a breathing guide. You can also write a line to yourself that is shown during the wait.</li>
+</ul>
+<p>More controls holds three refinements.</p>
+<ul>
+<li><strong>Use in intervals.</strong> Splits the allowance into sessions with a break between them, such as 15 minutes of use and then an hour off. A break always finishes, even when the day resets during it.</li>
+<li><strong>Allowance days.</strong> The days the limit applies. On the other days the app is unrestricted.</li>
+<li><strong>Allowed hours.</strong> Hours and weekdays when the app may be opened at all. Outside them it is paused, whatever allowance is left.</li>
+</ul>
+<p>Save, then open the app once to see the limit work. Start with a short allowance on an app you can live without for an afternoon.</p>
+
+<h2>3. When a limit is reached</h2>
+<p>Timekeeper covers the app and sends you to the home screen, then shows why the app is paused and when it opens next. A limited app that is paused stays paused until that time; closing the message does not open it.</p>
+<p>The daily allowance and the daily opens start again at your reset time, which is midnight unless you change it in Settings. The hourly opens look back over the last 60 minutes.</p>
+
+<h2>4. Focus</h2>
+<p>Focus pauses a set of apps for a fixed time without touching your limits. Choose the duration and the apps, then start. An optional rain sound plays for the length of the session.</p>
+
+<h2>5. Strict mode and the emergency allowance</h2>
+<p>Strict mode, in Settings, locks changes to your existing limits until the next reset, and stops a Focus session being ended early. You can still add new limits. It cannot stop anyone switching Timekeeper off in Android's settings.</p>
+<p>The emergency allowance is off unless you switch it on. Once per app each reset day, it lets you borrow up to 2 minutes from your next session during a break.</p>
+
+<h2>6. Backup</h2>
+<p>Settings, then Back up and restore, saves your limits and preferences to a folder you choose. Usage history, running breaks and Android's permissions are not in the backup, and the file is not encrypted. Restoring adds the saved limits and updates the ones you already have; your other limits stay.</p>
+
+<h2>7. Banking apps</h2>
+<p>Some banking apps refuse to open while an Accessibility service like Timekeeper's is switched on. If yours does, switch Timekeeper off in Android's Accessibility settings, use the bank app, and switch it back on. Your limits are kept; they are not enforced while it is off.</p>
+
+<h2>8. Switching Timekeeper off</h2>
+<p>Open Android Settings, then Accessibility, then Installed apps, then Timekeeper, and switch the service off. Menu names differ between phones. Usage access can be taken away separately. Uninstalling Timekeeper removes everything it stored on the phone; backups you exported stay in their folder.</p>
+<p><a href="privacy.html">Privacy policy</a></p>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Timekeeper. This site sets no cookies and loads nothing from other servers.</span>
+    <nav aria-label="Footer"><a href="./">Home</a><a href="guide.html">Setup guide</a><a href="privacy.html">Privacy</a></nav>
+  </div>
+</footer>
+</body>
+</html>

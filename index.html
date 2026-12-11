@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F4F4F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<title>Timekeeper: count the opens, not just the minutes</title>
+<meta name="description" content="An Android app that caps how many times a day you open an app, adds a pause before it opens, and splits use into sessions with breaks. No account, no ads, no internet permission.">
+<meta property="og:title" content="Timekeeper: limit how often you open an app">
+<meta property="og:description" content="Cap the opens, add a pause before an app opens, split use into sessions with breaks. Android 12 or later. No account, no ads, no internet permission.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/timekeeper.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/timekeeper.svg" width="32" height="32" alt=""><span>Timekeeper</span></a>
+    <nav aria-label="Site">
+      <a href="#rules">Limits</a>
+      <a href="#privacy">Privacy</a>
+      <a href="guide.html">Setup guide</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Count the opens. <span>Not just the minutes.</span></h1>
+      <p class="lead">Timekeeper is an Android app that limits how often you open an app, and makes you wait before it does.</p>
+      <div class="cta">
+        <span data-test-link><a class="button" href="#get">See when you can get it</a></span>
+        <a href="#rules">What you can set</a>
+      </div>
+      <p class="status">In testing. Android 12 or later.</p>
+    </div>
+
+    <div class="stage" data-demo>
+      <div class="float opens" aria-hidden="true">Opens today<b><span data-used>0</span> of 5</b><span class="marks"><i></i><i></i><i></i><i></i><i></i></span></div>
+      <div class="float blocking" aria-hidden="true">Blocking on</div>
+      <div class="phone" role="group" aria-label="Try it: a phone with one limited app">
+        <div data-screen="home">
+          <p class="hint">Tap the app</p>
+          <div class="grid">
+            <span class="ico"></span><span class="ico"></span><span class="ico"></span>
+            <span class="ico"></span><button class="app" type="button" data-tap><span class="ico"></span>Video</button><span class="ico"></span>
+          </div>
+          <p class="hint" aria-live="polite" data-note>5 opens a day, 5-second pause</p>
+        </div>
+        <div data-screen="pause" hidden>
+          <div class="mid">
+            <span class="ico"></span>
+            <span class="small">Opening pause</span>
+            <span class="title">Video</span>
+            <span class="count" data-count aria-live="polite">5</span>
+            <span class="small" data-breath>Breathe in</span>
+          </div>
+          <div class="acts">
+            <button class="button quiet" type="button" data-leave>Leave for now</button>
+            <button class="button open" type="button" data-open disabled>Open Video</button>
+          </div>
+        </div>
+        <div data-screen="open" hidden>
+          <div class="feed" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="acts"><button class="button quiet" type="button" data-home>Go home</button></div>
+        </div>
+        <div data-screen="paused" hidden>
+          <div class="mid">
+            <span class="ico"></span>
+            <span class="title">Video paused</span>
+            <span class="small">Daily opening limit reached</span>
+            <span class="small">Opens tomorrow at 12:00 AM</span>
+          </div>
+          <div class="acts"><button class="button quiet" type="button" data-reset>Start the day again</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tally" id="why">
+  <div class="wrap">
+    <h2>Thirty minutes a day can still be twenty-five opens.</h2>
+    <div class="pair">
+      <div><div class="minutes"></div><p>What a time limit sees: 30 minutes.</p></div>
+      <div><div class="opens" role="img" aria-label="Twenty-five tally marks"><svg viewBox="0 0 52 42" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M8 5v32M19 5v32M30 5v32M41 5v32M2 34 50 8"/></svg><svg viewBox="0 0 52 42" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M8 5v32M19 5v32M30 5v32M41 5v32M2 34 50 8"/></svg><svg viewBox="0 0 52 42" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M8 5v32M19 5v32M30 5v32M41 5v32M2 34 50 8"/></svg><svg viewBox="0 0 52 42" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M8 5v32M19 5v32M30 5v32M41 5v32M2 34 50 8"/></svg><svg viewBox="0 0 52 42" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M8 5v32M19 5v32M30 5v32M41 5v32M2 34 50 8"/></svg></div><p>What you did: picked up the phone 25 times.</p></div>
+    </div>
+    <p class="source">In a 2023 PNAS study of a similar pause, people opened the chosen app 57% less after six weeks. It tested a different app, not Timekeeper. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9974409">Read the study</a>.</p>
+  </div>
+</section>
+
+<section id="rules">
+  <div class="wrap">
+    <h2>Three limits. Use one, or stack them.</h2>
+    <div class="shots">
+      <figure>
+        <div class="shot"><picture>
+          <source srcset="assets/shots/paused-dark.png" media="(prefers-color-scheme: dark)">
+          <img src="assets/shots/paused-light.png" width="720" height="1600" loading="lazy" alt="YouTube Music paused. Daily opening limit reached. Opens tomorrow at 12:00 AM. Daily opens: 4 of 4.">
+        </picture></div>
+        <figcaption><b>A number of opens</b><span>Per day, per hour, or both.</span></figcaption>
+      </figure>
+      <figure>
+        <div class="shot"><picture>
+          <source srcset="assets/shots/pause-dark.png" media="(prefers-color-scheme: dark)">
+          <img src="assets/shots/pause-light.png" width="720" height="1600" loading="lazy" alt="Opening pause for YouTube. The words Breathe in, a Leave for now button, and an Open YouTube button that is not yet available.">
+        </picture></div>
+        <figcaption><b>A pause before it opens</b><span>Up to 60 seconds. Leaving uses no open.</span></figcaption>
+      </figure>
+      <figure>
+        <div class="shot"><picture>
+          <source srcset="assets/shots/limits-dark.png" media="(prefers-color-scheme: dark)">
+          <img src="assets/shots/limits-light.png" width="720" height="1600" loading="lazy" alt="Timekeeper's App limits screen. Chrome: 60 minutes in 15-minute sessions. YouTube: 18 minutes available, 3 of 5 daily opens used.">
+        </picture></div>
+        <figcaption><b>Sessions with a break</b><span>Say, 15 minutes of use, then 60 off.</span></figcaption>
+      </figure>
+    </div>
+
+    <div class="also">
+      <h3>Also in the app</h3>
+      <ul class="rows card">
+        <li><b>Allowed hours</b><span>An app only during the hours and weekdays you pick</span></li>
+        <li><b>Allowance days</b><span>A limit on some days and none on the others</span></li>
+        <li><b>Focus</b><span>A set of apps paused for a fixed time</span></li>
+        <li><b>Strict mode</b><span>Your limits locked until the next reset</span></li>
+        <li><b>Dashboard</b><span>Today's screen time and the last seven days</span></li>
+        <li><b>Backup</b><span>Your limits saved to a folder you choose</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="privacy" id="privacy">
+  <div class="wrap">
+    <div>
+      <h2>Nothing leaves your phone.</h2>
+      <p>Check it yourself: in Android’s App info, under Permissions, Timekeeper has no network access.</p>
+      <p><a href="privacy.html">Read the privacy policy</a></p>
+    </div>
+    <ul class="rows card">
+      <li><b>Account</b><span class="value">None</span></li>
+      <li><b>Ads</b><span class="value">None</span></li>
+      <li><b>Analytics</b><span class="value">None</span></li>
+      <li><b>Internet permission</b><span class="value">Not requested</span></li>
+      <li><b>Usage history</b><span class="value">Stays on the device</span></li>
+      <li><b>Backups</b><span>In a folder you choose. They are not encrypted.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="limits" id="before">
+  <div class="wrap">
+    <h2>What Timekeeper cannot do.</h2>
+    <dl>
+      <div><dt>It needs Android's Accessibility service</dt><dd>To see which app is open. It does not read what is on the screen.</dd></div>
+      <div><dt>Some banking apps object</dt><dd>In our tests two banking apps refused to open while it was on. Switch it off in Accessibility settings while you bank.</dd></div>
+      <div><dt>You may glimpse the app first</dt><dd>The pause screen appears about half a second after the app opens.</dd></div>
+      <div><dt>It will not stop someone determined</dt><dd>Anyone can switch it off in Android settings.</dd></div>
+      <div><dt>A battery saver can stop it</dt><dd>The App limits screen says “Blocking off” when that happens.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="get" id="get">
+  <div class="wrap">
+    <div class="card">
+      <p class="status">In testing</p>
+      <h2>Not on Google Play yet.</h2>
+      <p class="muted">Android 12 or later.</p>
+      <div class="cta">
+        <span data-test-link><span class="muted">The sign-up link will appear here when the test opens.</span></span>
+        <a href="guide.html">Read the setup guide</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Timekeeper. This site sets no cookies and loads nothing from other servers.</span>
+    <nav aria-label="Footer"><a href="guide.html">Setup guide</a><a href="privacy.html">Privacy</a></nav>
+  </div>
+</footer>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

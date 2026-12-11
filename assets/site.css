@@ -1,0 +1,180 @@
+/* Timekeeper website. The values are the app's own (docs/UI_STYLE.md), so a screenshot sits on the page without a seam. */
+/* Headings: Bricolage Grotesque (SIL Open Font License, assets/fonts/OFL.txt), served from this site. Body text stays the system font. */
+@font-face { font-family: "Bricolage Grotesque"; src: url("fonts/bricolage-grotesque-latin.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+:root {
+  --page: #F4F4F4; --surface: #FFFFFF; --text: #121212; --muted: #666666; --line: #E3E3E3;
+  --accent: #0068CE; --on-accent: #FFFFFF; --tint: #E3EEFB; --on: #2E9A30; --off: #BF7525;
+  --r-card: 22px; --r-button: 26px; --r-shot: 34px;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 72px; --s9: 112px;
+  --display: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --page: #000000; --surface: #171717; --text: #F6F6F6; --muted: #AAAAAA; --line: #2C2C2C;
+    --accent: #69A6FF; --on-accent: #0B1A33; --tint: #14243D; --on: #36AC37; --off: #D08A3C; }
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: var(--page); color: var(--text); font: 400 17px/1.55 var(--font); }
+img { max-width: 100%; height: auto; display: block; }
+h1, h2, h3, p, ul, figure { margin: 0; }
+h1, h2, .brand, .phone .count, .float b { font-family: var(--display); }
+h1 { font-size: clamp(2.25rem, 5.4vw, 3.5rem); line-height: 1.08; font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; }
+h2 { font-size: clamp(1.625rem, 3.2vw, 2.125rem); line-height: 1.15; font-weight: 600; letter-spacing: -0.01em; text-wrap: balance; }
+h3 { font-size: 1.25rem; line-height: 1.3; font-weight: 600; }
+p { max-width: 62ch; text-wrap: pretty; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+.skip { position: absolute; left: var(--s4); top: -100px; background: var(--surface); padding: var(--s3) var(--s4); border-radius: var(--s2); }
+.skip:focus { top: var(--s4); }
+.wrap { max-width: 1080px; margin-inline: auto; padding-inline: var(--s5); }
+.muted { color: var(--muted); }
+.small { font-size: 14px; line-height: 1.45; }
+.num { font-variant-numeric: tabular-nums; }
+
+section { padding-block: var(--s8); }
+main h2 + p, main p + p { margin-top: var(--s4); }
+[hidden] { display: none !important; }
+
+/* Header */
+.top { padding-block: var(--s5); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); flex-wrap: wrap; }
+.brand { display: inline-flex; align-items: center; gap: var(--s3); color: var(--text); text-decoration: none; font-weight: 600; font-size: 20px; }
+.brand img { width: 32px; height: 32px; border-radius: 9px; }
+.top nav { display: flex; gap: var(--s5); flex-wrap: wrap; }
+.top nav a { color: var(--text); text-decoration: none; padding-block: var(--s3); }
+.top nav a:hover, .top nav a[aria-current] { color: var(--accent); }
+
+/* Status line: the same dot and words the app shows under its list of limits. */
+.status { display: inline-flex; align-items: center; gap: 10px; color: var(--muted); font-size: 14px; }
+.status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--off); flex: none; }
+.status.on::before { background: var(--on); }
+
+/* Hero: the headline beside a phone you can use. Layout idea from phone-with-floating-cards heroes on 21st.dev, rebuilt in plain HTML. */
+.hero { padding-block: var(--s7) var(--s8); }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, .6fr); gap: var(--s7); align-items: center; }
+.hero h1 { font-size: clamp(2.25rem, 5.2vw, 3.875rem); line-height: 1.02; font-weight: 700; letter-spacing: -0.035em; text-wrap: nowrap; }
+.hero h1 span { display: block; color: var(--muted); }
+.hero p.lead { margin-top: var(--s5); font-size: 1.25rem; line-height: 1.45; max-width: 30ch; }
+.hero .cta { margin-top: var(--s6); display: flex; flex-wrap: wrap; align-items: center; gap: var(--s4) var(--s5); }
+.hero .status { margin-top: var(--s5); }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 var(--s6);
+  border-radius: var(--r-button); background: var(--accent); color: var(--on-accent); text-decoration: none; border: 0; font: 600 17px/1 var(--font); cursor: pointer; }
+.button:hover { filter: brightness(1.08); }
+.button.quiet { background: var(--tint); color: var(--accent); }
+.button[disabled] { background: var(--line); color: var(--muted); cursor: default; filter: none; }
+
+.stage { position: relative; justify-self: center; width: 100%; max-width: 300px; margin-block: var(--s5); }
+.phone { aspect-ratio: 9 / 18.5; border-radius: 40px; border: 8px solid var(--text); background: var(--page); overflow: hidden; display: grid; }
+.phone > div { grid-area: 1 / 1; display: flex; flex-direction: column; padding: 22px 16px 18px; text-align: center; }
+.phone .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px 10px; margin-top: auto; margin-bottom: auto; }
+.phone .ico { width: 54px; height: 54px; border-radius: 16px; background: var(--line); margin-inline: auto; display: grid; place-items: center; }
+.phone button.app { background: none; border: 0; padding: 0; font: 13px/1.3 var(--font); color: var(--text); cursor: pointer; display: grid; gap: 6px; }
+.phone button.app .ico { background: #E5383B; }
+.phone button.app .ico::after { content: ""; border-left: 15px solid #fff; border-block: 9px solid transparent; margin-left: 4px; }
+.phone .hint { font-size: 13px; color: var(--muted); }
+.phone .mid { margin-block: auto; display: grid; gap: 4px; justify-items: center; }
+.phone .mid .ico { background: #E5383B; margin-bottom: 8px; }
+.phone .mid .ico::after { content: ""; border-left: 15px solid #fff; border-block: 9px solid transparent; margin-left: 4px; }
+.phone .small { color: var(--muted); }
+.phone .title { font-size: 22px; font-weight: 600; line-height: 1.2; }
+.phone .count { font-size: 64px; font-weight: 700; line-height: 1; letter-spacing: -0.03em; margin-top: var(--s4); font-variant-numeric: tabular-nums; }
+.phone .acts { display: grid; gap: 8px; }
+.phone .acts .button { min-height: 46px; font-size: 15px; }
+.phone .acts .button.open { background: none; color: var(--text); box-shadow: inset 0 0 0 1px var(--line); }
+.phone .acts .button.open[disabled] { color: var(--muted); }
+.phone .feed { display: grid; gap: 10px; margin-bottom: auto; }
+.phone .feed i { display: block; height: 96px; border-radius: 14px; background: var(--line); }
+.float { position: absolute; background: var(--surface); border-radius: 18px; padding: 12px 16px; box-shadow: 0 10px 30px rgba(0, 0, 0, .14); font-size: 14px; line-height: 1.3; }
+.float.opens { left: -72px; top: 14%; }
+.float.blocking { right: -56px; top: 44%; display: inline-flex; align-items: center; gap: 8px; }
+.float.blocking::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--on); }
+.float b { display: block; font-size: 22px; font-variant-numeric: tabular-nums; }
+.marks { display: flex; gap: 5px; margin-top: 8px; }
+.marks i { width: 4px; height: 20px; border-radius: 2px; background: var(--line); }
+.marks i.used { background: var(--accent); }
+
+/* The tally: the one loud block on the page. */
+.tally { background: #0068CE; color: #fff; }
+.tally h2 { font-size: clamp(2rem, 4.6vw, 3.25rem); letter-spacing: -0.025em; max-width: 18ch; }
+.tally .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s7); margin-top: var(--s7); align-items: end; }
+.tally .pair p { margin-top: var(--s3); font-size: 1.125rem; }
+.tally .minutes { height: 14px; border-radius: 7px; background: #fff; }
+.tally .opens { display: flex; flex-wrap: wrap; gap: 14px; }
+.tally .opens svg { width: 52px; height: 42px; }
+.tally .source { margin-top: var(--s7); color: #D6E8FF; max-width: 58ch; }
+.tally a { color: #fff; }
+@media (prefers-color-scheme: dark) { .tally { background: #0B4A99; } }
+
+/* Three real screens */
+.shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s5); margin-top: var(--s7); align-items: start; }
+.shot { border-radius: 28px; border: 1px solid var(--line); overflow: hidden; background: var(--page); }
+.shot img { width: 100%; margin-top: -6.1%; }
+.shots figure:nth-child(2) { margin-top: var(--s7); }
+.shots figcaption { margin-top: var(--s4); }
+.shots figcaption b { display: block; font-size: 1.25rem; line-height: 1.3; }
+.shots figcaption span { color: var(--muted); }
+.caption { font-size: 14px; color: var(--muted); margin-top: var(--s3); }
+
+/* Card with rows: the app's grouped settings list. */
+.card { background: var(--surface); border-radius: var(--r-card); }
+.rows { list-style: none; padding: 0; }
+.rows li { padding: 17px 20px; display: grid; gap: 3px; }
+.rows li + li { box-shadow: inset 0 1px 0 var(--line); }
+.rows b { font-weight: 400; }
+.rows span { font-size: 14px; color: var(--muted); }
+.rows span.value { color: var(--accent); }
+
+.also { margin-top: var(--s8); }
+.also h3 { margin-bottom: var(--s4); }
+.also .rows { columns: 2; column-gap: 0; }
+.also .rows li { break-inside: avoid; box-shadow: inset 0 -1px 0 var(--line); }
+
+/* Privacy */
+.privacy .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: var(--s7); align-items: start; }
+
+/* Before you install */
+.limits dl { margin: var(--s6) 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s6) var(--s7); }
+.limits dt { font-weight: 600; }
+.limits dd { margin: var(--s2) 0 0; color: var(--muted); }
+
+/* Availability */
+.get .card { padding: var(--s7); display: grid; gap: var(--s4); justify-items: start; }
+.get .cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s4) var(--s5); margin-top: var(--s3); }
+
+footer { padding-block: var(--s7) var(--s8); color: var(--muted); font-size: 14px; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s4) var(--s6); justify-content: space-between; box-shadow: inset 0 1px 0 var(--line); padding-top: var(--s6); }
+footer nav { display: flex; gap: var(--s5); }
+
+/* Guide and policy pages */
+.doc { padding-block: var(--s6) var(--s8); }
+.doc .wrap { max-width: 760px; }
+.doc h1 { font-size: clamp(2rem, 4.4vw, 2.75rem); }
+.doc h1 + p { margin-top: var(--s4); color: var(--muted); }
+.doc h2 { font-size: 1.375rem; margin-top: var(--s7); }
+.doc h3 { font-size: 1.0625rem; margin-top: var(--s5); }
+.doc h2 + p, .doc h3 + p, .doc p + p, .doc ul + p, .doc p + ul, .doc ol + p, .doc p + ol { margin-top: var(--s3); }
+.doc ul, .doc ol { padding-left: 1.3em; max-width: 62ch; }
+.doc li + li { margin-top: var(--s2); }
+.doc dt { font-weight: 600; margin-top: var(--s4); }
+.doc dd { margin: 4px 0 0; max-width: 62ch; }
+.doc .note { margin-top: var(--s5); padding: 17px 20px; }
+.doc .note p { color: var(--muted); }
+
+@media (max-width: 820px) {
+  .wrap { padding-inline: var(--s4); }
+  section { padding-block: var(--s7); }
+  .hero .wrap, .privacy .wrap, .tally .pair { grid-template-columns: minmax(0, 1fr); gap: var(--s6); }
+  .stage { max-width: 260px; }
+  .hero h1 { text-wrap: balance; }
+  .float.opens { left: -28px; } .float.blocking { display: none; }
+  .shots { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 72%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: var(--s3); }
+  .shots figure { scroll-snap-align: start; } .shots figure:nth-child(2) { margin-top: 0; }
+  .limits dl { grid-template-columns: minmax(0, 1fr); }
+  .also .rows { columns: 1; }
+  .get .card { padding: var(--s5); }
+  .top nav { gap: var(--s4); }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
